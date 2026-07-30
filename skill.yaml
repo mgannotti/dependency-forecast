@@ -1,0 +1,28 @@
+slug: dependency-forecast
+title: Dependency Forecast
+summary: Project upgrade effort and breakage risk from manifests and lockfiles, before you upgrade anything.
+version: 1.0.0
+public_safe: true
+type: skill
+category: agent-operations
+preview: screenshots/preview.png
+
+author:
+  alias: mgann
+  name: Michael Gannotti
+  role: SE
+  discipline: Principal Solution Engineer
+  segment: Any
+  ou: Scout CodeOps
+
+roles: [Any]
+purpose: [reports, enablement]
+personas: [technical]
+outputs: [markdown, html-dashboard, json]
+requires: [python]
+setup: setup.md
+tags: [dependencies, upgrades, lockfiles, risk]
+capabilities: [reads-files, writes-files, shell]
+network_required: false
+cloud_writes: false
+source_pack: scout-codeops-kit

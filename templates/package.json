@@ -1,0 +1,18 @@
+{
+  "name": "sample-app",
+  "version": "1.0.0",
+  "description": "A small example project for dependency-forecast. Not published.",
+  "dependencies": {
+    "lodash": "^4.17.0",
+    "express": "^4.18.0",
+    "left-pad": "*",
+    "legacy-widget": "^1.0.0",
+    "nextgen": "2.0.0-rc1",
+    "vendor-widget": "git+https://example.test/vendor-widget.git",
+    "typescript": "^5.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "eslint": "^8.50.0"
+  }
+}

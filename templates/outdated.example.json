@@ -1,0 +1,23 @@
+{
+  "left-pad": {
+    "current": "1.3.0",
+    "wanted": "1.3.0",
+    "latest": "2.0.0",
+    "dependent": "sample-app",
+    "location": "node_modules/left-pad"
+  },
+  "lodash": {
+    "current": "4.17.21",
+    "wanted": "4.17.21",
+    "latest": "5.0.0",
+    "dependent": "sample-app",
+    "location": "node_modules/lodash"
+  },
+  "legacy-widget": {
+    "current": "1.2.0",
+    "wanted": "1.2.0",
+    "latest": "6.2.0",
+    "dependent": "sample-app",
+    "location": "node_modules/legacy-widget"
+  }
+}
