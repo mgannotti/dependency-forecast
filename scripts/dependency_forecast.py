@@ -526,6 +526,11 @@ def _read_manifests(target: Path):
                 parsed_ok += 1
             except json.JSONDecodeError as exc:
                 notes.append(f"Could not parse {label} (invalid JSON: {exc.msg}); it was skipped.")
+            except (AttributeError, TypeError) as exc:
+                # Valid JSON of the wrong shape: `[1,2,3]` where an object was
+                # expected. The parsers reach for `.get`, which is neither a
+                # decode error nor something a caller should see as a traceback.
+                notes.append(f"Could not parse {label} (unexpected structure: {exc}); it was skipped.")
 
         elif base in LOCKFILE_ECOSYSTEM:
             eco = LOCKFILE_ECOSYSTEM[base]
@@ -546,6 +551,9 @@ def _read_manifests(target: Path):
                     locked.extend(_parse_gemfile_lock(text, label))
             except json.JSONDecodeError as exc:
                 notes.append(f"Could not parse lockfile {label} (invalid JSON: {exc.msg}); it was skipped.")
+            except (AttributeError, TypeError) as exc:
+                notes.append(f"Could not parse lockfile {label} (unexpected structure: {exc}); "
+                             f"it was skipped.")
 
     return deps, locked, manifests, lockfiles, notes, source_files, parsed_ok
 

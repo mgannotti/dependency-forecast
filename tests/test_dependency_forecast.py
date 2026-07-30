@@ -308,3 +308,33 @@ def test_the_bundled_template_runs(template):
         assert expected in present, f"template did not exercise {expected}"
     assert "DF005" not in present  # the lockfile is present
     assert report.verdict == "review"
+
+
+# --------------------------------------------------------------------------- #
+# Adversarial regression: valid JSON of the wrong shape.
+#
+# The parsers reach for `.get`, so a manifest containing `[1,2,3]` raised
+# AttributeError - not a JSONDecodeError, so it escaped the handler and crashed
+# with a raw traceback instead of exiting 3.
+# --------------------------------------------------------------------------- #
+
+@pytest.mark.parametrize("filename", [
+    "package.json", "composer.json", "package-lock.json", "composer.lock",
+])
+@pytest.mark.parametrize("payload", ['[1,2,3]', '"a string"', '42', 'true'])
+def test_valid_json_of_the_wrong_shape_does_not_crash(repo, filename, payload):
+    root = repo({filename: payload})
+    try:
+        report = analyze(Args(input=str(root)))
+    except EvidenceError:
+        return  # an honest refusal is the other acceptable outcome
+    assert report is not None
+
+
+def test_a_wrong_shaped_manifest_is_reported_rather_than_silently_ignored(repo):
+    root = repo({
+        "package.json": "[1,2,3]",
+        "sub/package.json": '{"name":"ok","dependencies":{"left-pad":"^1.0.0"}}',
+    })
+    report = analyze(Args(input=str(root)))
+    assert any("could not parse" in n.lower() for n in report.notes), report.notes
